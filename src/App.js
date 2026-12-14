@@ -1,7 +1,7 @@
 import './App.css';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faCalendar } from '@fortawesome/free-solid-svg-icons';
-import React, { useState, useEffect } from 'react';
+import  { useState, useEffect } from 'react';
 const apiKey = 'f1d49a00';
 function App() {
   const [movies, setMovies] = useState([]);
@@ -25,8 +25,12 @@ function App() {
         setIsLoading(false);
     }catch(err){
       if(err instanceof TypeError) 
-        {setError('network disconnected, check the internet🔥')}
-      else {setError(err.message)}
+      {
+        setError('disconnected network, check the internet or something went wrong🔥');
+      }
+      else 
+        setError(err.message);
+      console.log(err)
     }
     finally{
       setIsLoading(false)
@@ -34,6 +38,7 @@ function App() {
   }
   fetchMovies();
   }, []);
+
   return (
     <>
       <NavBar movies={movies} />
