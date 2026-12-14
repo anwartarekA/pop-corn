@@ -11,6 +11,7 @@ function App() {
     async function fetchMovies() {
       try{
         setIsLoading(true);
+        setError('')
         const res = await fetch(
           `http://www.omdbapi.com/?apikey=${apiKey}&s=matrix}`,
         );
@@ -23,8 +24,9 @@ function App() {
         setMovies(data);
         setIsLoading(false);
     }catch(err){
-      console.error(err)
-      setError(err.message)
+      if(err instanceof TypeError) 
+        {setError('network disconnected, check the internet🔥')}
+      else {setError(err.message)}
     }
     finally{
       setIsLoading(false)
@@ -79,12 +81,7 @@ function Main({ movies, isLoading , error }) {
   return (
     <div className='main'>
       {error && <ErrorMessage err={error} /> }
-      {!error && isLoading && 
-      <p className='loading'>
-          <span>loading....</span>
-        </p>
-        
-       }
+      {!error && isLoading &&  <Loader/>}
       {!error && !isLoading && <MoviesList movies={movies} />}
       <WatchedMovies />
     </div>
@@ -128,5 +125,10 @@ function ErrorMessage({err})
   return <div className='loading'>
     <p className='error'> {err}</p>
   </div>
+}
+function Loader (){
+  return     <p className='loading'>
+          <span>loading....</span>
+        </p>
 }
 export default App;
