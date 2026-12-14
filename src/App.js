@@ -7,13 +7,15 @@ function App() {
   const [movies, setMovies] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
   const [error , setError] = useState('')
+  const [query , setQuery] = useState('')
   useEffect( () => {
     async function fetchMovies() {
       try{
         setIsLoading(true);
         setError('')
+        if(!query.length) return ;
         const res = await fetch(
-          `http://www.omdbapi.com/?apikey=${apiKey}&s=matrix}`,
+          `http://www.omdbapi.com/?apikey=${apiKey}&s=${query}}`,
         );
         const result = await res.json();
         if(result.Response === 'False')
@@ -30,6 +32,7 @@ function App() {
       }
       else 
         setError(err.message);
+      setMovies([])
       console.log(err)
     }
     finally{
@@ -37,22 +40,22 @@ function App() {
     }
   }
   fetchMovies();
-  }, []);
+  }, [query]);
 
   return (
     <>
-      <NavBar movies={movies} />
+      <NavBar movies={movies} query={query} onHnadleQuery = {setQuery}/>
       <Main movies={movies} isLoading={isLoading} error={error} />
     </>
   );
 }
 
-function NavBar({ movies }) {
+function NavBar({ movies , query , onHnadleQuery }) {
   return (
     <>
       <nav className='nav'>
         <Logo />
-        <SearchBar />
+        <SearchBar query = {query} onHnadleQuery = {onHnadleQuery}/>
         <Results movies={movies} />
       </nav>
     </>
@@ -66,11 +69,11 @@ function Logo() {
     </div>
   );
 }
-function SearchBar() {
+function SearchBar({query , onHnadleQuery}) {
   return (
     <div className='search'>
       <form>
-        <input type='search' placeholder='search for a movie...' />
+        <input type='search' placeholder='search for a movie...'  value={query} onChange={(e)=>onHnadleQuery(e.target.value)}/>
       </form>
     </div>
   );
