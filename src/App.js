@@ -1,21 +1,26 @@
 import './App.css';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faCalendar } from '@fortawesome/free-solid-svg-icons';
-import  { useState, useEffect } from 'react';
+import  { useState, useEffect, use } from 'react';
 const apiKey = 'f1d49a00';
 function App() {
   const [movies, setMovies] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
   const [error , setError] = useState('')
   const [query , setQuery] = useState('')
+  const [movieDetails , setMovieDetails] = useState(null);
+  function showMovieDetails(id){
+    console.log(id)
+    setMovieDetails(id)
+  }
   useEffect( () => {
     async function fetchMovies() {
       try{
         setIsLoading(true);
-        setError('')
+        setError(()=>'')
         if(!query.length) return ;
         const res = await fetch(
-          `http://www.omdbapi.com/?apikey=${apiKey}&s=${query}}`,
+          `http://www.omdbapi.com/?apikey=${apiKey}&s=${query}`,
         );
         const result = await res.json();
         if(result.Response === 'False')
@@ -44,18 +49,18 @@ function App() {
 
   return (
     <>
-      <NavBar movies={movies} query={query} onHnadleQuery = {setQuery}/>
-      <Main movies={movies} isLoading={isLoading} error={error} />
+      <NavBar movies={movies} query={query} onHandleQuery = {setQuery}/>
+      <Main movies={movies} isLoading={isLoading} error={error} onShowMovieDetails = {showMovieDetails} movieDetails={movieDetails}/>
     </>
   );
 }
 
-function NavBar({ movies , query , onHnadleQuery }) {
+function NavBar({ movies , query , onHandleQuery }) {
   return (
     <>
       <nav className='nav'>
         <Logo />
-        <SearchBar query = {query} onHnadleQuery = {onHnadleQuery}/>
+        <SearchBar query = {query} onHandleQuery = {onHandleQuery}/>
         <Results movies={movies} />
       </nav>
     </>
@@ -69,11 +74,11 @@ function Logo() {
     </div>
   );
 }
-function SearchBar({query , onHnadleQuery}) {
+function SearchBar({query , onHandleQuery}) {
   return (
     <div className='search'>
       <form>
-        <input type='search' placeholder='search for a movie...'  value={query} onChange={(e)=>onHnadleQuery(e.target.value)}/>
+        <input type='search' placeholder='search for a movie...'  value={query} onChange={(e)=>onHandleQuery(e.target.value)}/>
       </form>
     </div>
   );
@@ -85,31 +90,31 @@ function Results({ movies }) {
     </div>
   );
 }
-function Main({ movies, isLoading , error }) {
+function Main({ movies, isLoading , error,onShowMovieDetails , movieDetails}) {
   return (
     <div className='main'>
       {error && <ErrorMessage err={error} /> }
       {!error && isLoading &&  <Loader/>}
-      {!error && !isLoading && <MoviesList movies={movies} />}
-      <WatchedMovies />
+      {!error && !isLoading && <MoviesList movies={movies} onShowMovieDetails={onShowMovieDetails}/>}
+      <WatchedMovies movieDetails={movieDetails}/>
     </div>
   );
 }
-function MoviesList({ movies }) {
+function MoviesList({ movies , onShowMovieDetails }) {
   return (
     <div className='movies'>
       <span className='fold'>-</span>
       <ul>
         {movies.map((movie) => (
-          <Movie movie={movie} key={movie.imdbID} />
+          <Movie movie={movie} key={movie.imdbID} onShowMovieDetails={onShowMovieDetails}/>
         ))}
       </ul>
     </div>
   );
 }
-function Movie({ movie }) {
+function Movie({ movie , onShowMovieDetails}) {
   return (
-    <li>
+    <li onClick={()=>onShowMovieDetails(movie.imdbID)}>
       <div className='box'>
         <div className='content'>
           <p>{movie.Title}</p>
@@ -125,8 +130,10 @@ function Movie({ movie }) {
     </li>
   );
 }
-function WatchedMovies() {
-  return <div className='watched'>
+function WatchedMovies({movieDetails}) {
+
+  return movieDetails ? <MovieDetails movieDetails={movieDetails}/> : 
+   (<div className='watched'>
     <div className='wathchedMoviesStats'>
       <div>
             <p className='wathchedMoviesStatsHeaders'>movies you watched</p>
@@ -140,7 +147,7 @@ function WatchedMovies() {
       </div>
 
     </div>
-  </div>;
+  </div>);
 }
 function ErrorMessage({err})
 {
@@ -152,5 +159,21 @@ function Loader (){
   return     <p className='loading'>
           <span>loading....</span>
         </p>
+}
+function MovieDetails ({movieDetails}){
+  const [isLoading , setIsLoading] = useState(false)
+  const [movie , setMovie] = useState('');
+  const {Actors : actors , Awards:awards , Country:country , Director:director , Genre:genre , Language:language , Plot:plot , Poster:poster  , Released:released , Runtime:runtime , Title:title , Writer:writer , Year:year ,imdbRating:rating } = movie
+  useEffect(()=>{
+    async function getMovie(){
+      setIsLoading(true);
+      const res = await fetch(`http://www.omdbapi.com/?apikey=${apiKey}&i=${movieDetails}`);
+      const data = await res.json()
+      setIsLoading(false)
+      setMovie(data)
+    }
+    getMovie()
+  } , [movieDetails])
+  return isLoading ? <Loader/> : <div>{actors}</div>
 }
 export default App;

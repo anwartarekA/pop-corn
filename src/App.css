@@ -81,6 +81,7 @@ input[type='search']::placeholder {
 .movies,
 .watched {
   width: 50%;
+  min-height: calc(100vh - 119px);
   background-color: #25282d;
   border-radius: 10px;
   list-style-type: none;
