@@ -123,7 +123,21 @@ function Movie({ movie }) {
   );
 }
 function WatchedMovies() {
-  return <div className='watched'></div>;
+  return <div className='watched'>
+    <div className='wathchedMoviesStats'>
+      <div>
+            <p className='wathchedMoviesStatsHeaders'>movies you watched</p>
+            <button className='collapse'>-</button>
+      </div>
+      <div className='watchedMoviesContent'>
+            <span> <span className='hash'>#</span> x movies</span>
+            <span>⭐ 0.0</span>
+            <span>🌟 0.0</span>
+            <span>⏳ 0 min</span>
+      </div>
+
+    </div>
+  </div>;
 }
 function ErrorMessage({err})
 {

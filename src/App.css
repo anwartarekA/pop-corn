@@ -98,7 +98,7 @@ li:hover {
   background-color: #1c2023;
 }
 .box {
-  width: 40%;
+  width: 25%;
   display: flex;
   flex-direction: row-reverse;
   justify-content: space-between;
@@ -166,4 +166,55 @@ li .poster {
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
+}
+.wathchedMoviesStats {
+  width: 100%;
+  background-color: transparent;
+  padding: 15px;
+  box-shadow: 0 12px 10px 0px #212020
+}
+.watchedMoviesHeadding {
+  position: relative;
+}
+.wathchedMoviesStatsHeaders {
+ color: #fff;
+ font-family:Verdana, Geneva, Tahoma, sans-serif;
+ font-size: 2.2rem;
+ text-transform: capitalize;
+}
+.collapse{
+    position: absolute;
+    right: 20px;
+    top: 30px;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background-color: #5b6268;
+    text-align: center;
+    cursor: pointer;
+    color: white;
+    line-height: 25px;
+    font-size: 1.3rem;
+    opacity: 0.4;
+    transition: all 0.3s;
+}
+.collapse:hover{
+  background-color: #1c2023
+}
+.watchedMoviesContent{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 20px;
+  font-family:serif;
+  font-size: 1.1rem;
+  color: #fff;
+}
+.hash {
+  background-color: #e5e7eb;
+  color: #374151;
+  padding: 3px 7px;
+  border-radius: 5px;
+  font-weight: bold;
+  margin-right: 7px;
 }
