@@ -137,7 +137,7 @@ li .poster {
 .fold:hover {
   background-color: #1c2023;
 }
-.loading {
+.loading  {
   font-size: 1.2rem;
   font-family:
     system-ui,
@@ -161,7 +161,7 @@ li .poster {
   min-height: calc(100vh - 93px);
   position: relative;
 }
-.loading span {
+.loading span , .loading p  {
   position: absolute;
   top: 50%;
   left: 50%;

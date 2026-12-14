@@ -1,28 +1,41 @@
 import './App.css';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faCalendar } from '@fortawesome/free-solid-svg-icons';
-import { useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 const apiKey = 'f1d49a00';
 function App() {
   const [movies, setMovies] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
-  useEffect(() => {
+  const [error , setError] = useState('')
+  useEffect( () => {
     async function fetchMovies() {
-      setIsLoading(true);
-      const res = await fetch(
-        `http://www.omdbapi.com/?apikey=${apiKey}&s=matrix}`,
-      );
-      const result = await res.json();
-      const data = result.Search;
-      setMovies(data);
-      setIsLoading(false);
+      try{
+        setIsLoading(true);
+        const res = await fetch(
+          `http://www.omdbapi.com/?apikey=${apiKey}&s=matrix}`,
+        );
+        const result = await res.json();
+        if(result.Response === 'False')
+        {
+          throw new Error('movies not found')
+        }
+        const data = result.Search;
+        setMovies(data);
+        setIsLoading(false);
+    }catch(err){
+      console.error(err)
+      setError(err.message)
     }
-    fetchMovies();
+    finally{
+      setIsLoading(false)
+    }
+  }
+  fetchMovies();
   }, []);
   return (
     <>
       <NavBar movies={movies} />
-      <Main movies={movies} isLoading={isLoading} />
+      <Main movies={movies} isLoading={isLoading} error={error} />
     </>
   );
 }
@@ -62,16 +75,17 @@ function Results({ movies }) {
     </div>
   );
 }
-function Main({ movies, isLoading }) {
+function Main({ movies, isLoading , error }) {
   return (
     <div className='main'>
-      {isLoading ? (
-        <p className='loading'>
+      {error && <ErrorMessage err={error} /> }
+      {!error && isLoading && 
+      <p className='loading'>
           <span>loading....</span>
         </p>
-      ) : (
-        <MoviesList movies={movies} />
-      )}
+        
+       }
+      {!error && !isLoading && <MoviesList movies={movies} />}
       <WatchedMovies />
     </div>
   );
@@ -95,7 +109,7 @@ function Movie({ movie }) {
         <div className='content'>
           <p>{movie.Title}</p>
           <span>
-            {' '}
+
             <FontAwesomeIcon icon={faCalendar} /> {movie.Year}
           </span>
         </div>
@@ -108,5 +122,11 @@ function Movie({ movie }) {
 }
 function WatchedMovies() {
   return <div className='watched'></div>;
+}
+function ErrorMessage({err})
+{
+  return <div className='loading'>
+    <p className='error'> {err}</p>
+  </div>
 }
 export default App;
