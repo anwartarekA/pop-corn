@@ -10,6 +10,9 @@ function App() {
   const [error , setError] = useState('')
   const [query , setQuery] = useState('')
   const [movieDetails , setMovieDetails] = useState(null);
+  const [watched , setWatched] = useState([])
+    console.log(watched)
+
   function showMovieDetails(id){
     console.log(id)
     setMovieDetails(id)
@@ -51,7 +54,7 @@ function App() {
   return (
     <>
       <NavBar movies={movies} query={query} onHandleQuery = {setQuery}/>
-      <Main movies={movies} isLoading={isLoading} error={error} onShowMovieDetails = {showMovieDetails} movieDetails={movieDetails}/>
+      <Main movies={movies} isLoading={isLoading} error={error} onShowMovieDetails = {showMovieDetails} movieDetails={movieDetails} setWatched={setWatched} watched={watched}/>
     </>
   );
 }
@@ -91,13 +94,13 @@ function Results({ movies }) {
     </div>
   );
 }
-function Main({ movies, isLoading , error,onShowMovieDetails , movieDetails}) {
+function Main({ movies, isLoading , error,onShowMovieDetails , movieDetails , watched,setWatched}) {
   return (
     <div className='main'>
       {error && <ErrorMessage err={error} /> }
       {!error && isLoading &&  <Loader/>}
       {!error && !isLoading && <MoviesList movies={movies} onShowMovieDetails={onShowMovieDetails}/>}
-     { movieDetails ? <MovieDetails movieDetails={movieDetails}/> :<WatchedMovies /> }
+     { movieDetails ? <MovieDetails movieDetails={movieDetails} setWatched={setWatched}/> :<WatchedMovies movies={movies} watched={watched}/> }
     </div>
   );
 }
@@ -159,11 +162,14 @@ function Loader (){
           <span>loading....</span>
         </p>
 }
-function MovieDetails ({movieDetails}){
+function MovieDetails ({movieDetails , setWatched }){
   const [isLoading , setIsLoading] = useState(false)
   const [movie , setMovie] = useState('');
   const {Actors : actors , Awards:awards , Country:country , Director:director , Genre:genre , Language:language , Plot:plot , Poster:poster  , Released:released , Runtime:runtime , Title:title , Writer:writer , Year:year ,imdbRating:rating } = movie;
   const [starRating , setStarRating] = useState(null);
+  function addTowatchedList(id){
+    setWatched((items)=>[...items , id])
+  }
   useEffect(()=>{
     async function getMovie(){
       setIsLoading(true);
@@ -192,7 +198,7 @@ function MovieDetails ({movieDetails}){
             </div>
         </div>
         <StarRating maxRating={10} size={30} color='yellow' className='starStyles'  onSetMovieRating={setStarRating}/>
-        {starRating && <button className='addToWatchedList'>add to watch lish +</button>}
+        {starRating && <button className='addToWatchedList' onClick={()=>addTowatchedList(movieDetails)}>add to watch lish +</button>}
         <div className='movieContent'>
           <p>actors: <span> {actors}. </span> </p>
           <p> directors: <span> {director}</span></p>
