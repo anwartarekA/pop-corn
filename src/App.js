@@ -1,7 +1,7 @@
 import './App.css';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faCalendar } from '@fortawesome/free-solid-svg-icons';
-import  { useState, useEffect, use } from 'react';
+import  { useState, useEffect } from 'react';
 const apiKey = 'f1d49a00';
 function App() {
   const [movies, setMovies] = useState([]);
@@ -119,7 +119,6 @@ function Movie({ movie , onShowMovieDetails}) {
         <div className='content'>
           <p>{movie.Title}</p>
           <span>
-
             <FontAwesomeIcon icon={faCalendar} /> {movie.Year}
           </span>
         </div>
@@ -174,6 +173,32 @@ function MovieDetails ({movieDetails}){
     }
     getMovie()
   } , [movieDetails])
-  return isLoading ? <Loader/> : <div>{actors}</div>
+  return isLoading ? <Loader/> : <div>
+    <div>
+        <div className='movieDetailsHeader'>
+          <div className='poster_cover'>
+                <img src={poster} alt={poster} className='poster2'/>
+          </div>
+              <div className='poster_details'>
+                <span>title: <span>{title} .</span></span>
+                <span> time: <span> {runtime} 🕑 </span></span>
+                <span> genre: <span>{genre} 🫆 </span></span> 
+                <span>year <span>{year} ®️.</span></span>
+                <span> rating: <span>{rating} ⭐</span> </span>
+                <span>released: <span>{released} ⏳.</span></span>
+                <span>language: <span>{language} 🔖.</span></span>
+                <span>country: <span>{country} 🏠.</span></span>
+            </div>
+        </div>
+        <div className='movieContent'>
+          <p>actors: <span> {actors}. </span> </p>
+          <p> directors: <span> {director}</span></p>
+          <p>writer: <span>{writer} </span></p>
+          <p>description: <span>{plot} </span></p>
+          <p> awards: <span>{awards}</span></p>
+        </div>
+    </div>
+  </div>
+
 }
 export default App;
