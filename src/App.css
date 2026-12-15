@@ -262,9 +262,8 @@ li .poster {
   cursor: pointer;
 }
 .movieContent{
-  padding: 10px;
   box-shadow: 1px solid #ffffff24;
-  margin-top: 20px;
+  margin-top: 50px;
   font-family:serif;
   font-size: 1.1rem;
   color: #fff;
@@ -292,4 +291,27 @@ li .poster {
 .movieContent p:not(:last-of-type)
 {
    border-bottom: 1px solid #444141;
+}
+.starStyles{
+  width: fit-content;
+  transform: translate(380px, 25px);
+}
+.addToWatchedList {
+  display: block;
+  padding: 7px 15px;
+  background-color: yellow;
+  color: #25282d;
+  font-size: 1rem;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s;
+  margin: 50px auto;
+  border: none;
+  outline: none;
+  text-transform: capitalize;
+  font-weight: bold;
+}
+.addToWatchedList:hover {
+  background-color: #6c46f1;
+  color: #fff;
 }

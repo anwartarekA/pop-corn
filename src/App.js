@@ -1,6 +1,7 @@
 import './App.css';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faCalendar } from '@fortawesome/free-solid-svg-icons';
+import { StarRating } from './StarRating';
 import  { useState, useEffect } from 'react';
 const apiKey = 'f1d49a00';
 function App() {
@@ -96,7 +97,7 @@ function Main({ movies, isLoading , error,onShowMovieDetails , movieDetails}) {
       {error && <ErrorMessage err={error} /> }
       {!error && isLoading &&  <Loader/>}
       {!error && !isLoading && <MoviesList movies={movies} onShowMovieDetails={onShowMovieDetails}/>}
-      <WatchedMovies movieDetails={movieDetails}/>
+     { movieDetails ? <MovieDetails movieDetails={movieDetails}/> :<WatchedMovies /> }
     </div>
   );
 }
@@ -129,10 +130,9 @@ function Movie({ movie , onShowMovieDetails}) {
     </li>
   );
 }
-function WatchedMovies({movieDetails}) {
+function WatchedMovies() {
 
-  return movieDetails ? <MovieDetails movieDetails={movieDetails}/> : 
-   (<div className='watched'>
+  return <div className='watched'>
     <div className='wathchedMoviesStats'>
       <div>
             <p className='wathchedMoviesStatsHeaders'>movies you watched</p>
@@ -146,7 +146,7 @@ function WatchedMovies({movieDetails}) {
       </div>
 
     </div>
-  </div>);
+  </div>;
 }
 function ErrorMessage({err})
 {
@@ -162,7 +162,8 @@ function Loader (){
 function MovieDetails ({movieDetails}){
   const [isLoading , setIsLoading] = useState(false)
   const [movie , setMovie] = useState('');
-  const {Actors : actors , Awards:awards , Country:country , Director:director , Genre:genre , Language:language , Plot:plot , Poster:poster  , Released:released , Runtime:runtime , Title:title , Writer:writer , Year:year ,imdbRating:rating } = movie
+  const {Actors : actors , Awards:awards , Country:country , Director:director , Genre:genre , Language:language , Plot:plot , Poster:poster  , Released:released , Runtime:runtime , Title:title , Writer:writer , Year:year ,imdbRating:rating } = movie;
+  const [starRating , setStarRating] = useState(null);
   useEffect(()=>{
     async function getMovie(){
       setIsLoading(true);
@@ -190,6 +191,8 @@ function MovieDetails ({movieDetails}){
                 <span>country: <span>{country} 🏠.</span></span>
             </div>
         </div>
+        <StarRating maxRating={10} size={30} color='yellow' className='starStyles'  onSetMovieRating={setStarRating}/>
+        {starRating && <button className='addToWatchedList'>add to watch lish +</button>}
         <div className='movieContent'>
           <p>actors: <span> {actors}. </span> </p>
           <p> directors: <span> {director}</span></p>
