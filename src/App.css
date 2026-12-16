@@ -316,3 +316,14 @@ li .poster {
   background-color: #6c46f1;
   color: #fff;
 }
+.myRating{
+  width: fit-content;
+  text-align: center;
+  color: #fff;
+  box-shadow: 1px 1px 20px black;;
+  font-family: Arial, Helvetica, sans-serif;
+  text-transform: capitalize;
+  padding: 10px;
+  border-radius: 5px;
+  margin: 50px auto;
+}

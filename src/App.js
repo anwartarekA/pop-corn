@@ -100,7 +100,7 @@ function Main({ movies, isLoading , error,onShowMovieDetails , movieDetails , wa
       {error && <ErrorMessage err={error} /> }
       {!error && isLoading &&  <Loader/>}
       {!error && !isLoading && <MoviesList movies={movies} onShowMovieDetails={onShowMovieDetails}/>}
-     { movieDetails ? <MovieDetails movieDetails={movieDetails} setWatched={setWatched} handleCloseMovieDetails={handleCloseMovieDetails} handleYourRating={handleYourRating}/> : <WatchedMovies movies={movies} watched={watched} />}
+     { movieDetails ? <MovieDetails movieDetails={movieDetails} setWatched={setWatched} watched={watched} handleCloseMovieDetails={handleCloseMovieDetails} handleYourRating={handleYourRating}/> : <WatchedMovies movies={movies} watched={watched} />}
     </div>
   );
 }
@@ -133,7 +133,7 @@ function Movie({ movie , onShowMovieDetails}) {
     </li>
   );
 }
-function WatchedMovies({movies , watched}) {
+function WatchedMovies({ watched}) {
   // const finalMovies = movies.map(movie=> movie).filter(movie=> watched.includes(movie.imdbID));
   return <div className='watched'>
     <div className='wathchedMoviesStats'>
@@ -165,14 +165,16 @@ function Loader (){
           <span>loading....</span>
         </p>
 }
-function MovieDetails ({movieDetails , setWatched ,handleCloseMovieDetails }){
+function MovieDetails ({movieDetails , setWatched ,handleCloseMovieDetails,watched }){
   const [isLoading , setIsLoading] = useState(false)
   const [movie , setMovie] = useState('');
-  const {Actors : actors , Awards:awards , Country:country , Director:director , Genre:genre , Language:language , Plot:plot , Poster:poster  , Released:released , Runtime:runtime , Title:title , Writer:writer , Year:year ,imdbRating:rating } = movie;
+  const {Actors : actors , Awards:awards , Country:country , Director:director , Genre:genre , Language:language , Plot:plot , Poster:poster  , Released:released , Runtime:runtime , Title:title , Writer:writer , Year:year ,imdbRating:rating  } = movie;
   const [starRating , setStarRating] = useState(null);
-  const finalMovie = {...movie , rating :starRating}
+  const finalMovie = {...movie , rating :starRating};
+  const checked = watched.map(movie=>movie.imdbID)?.includes(movie.imdbID);
+  const myRating = watched.filter(items=> items.imdbID === movie.imdbID)[0]?.rating;
   function addTowatchedList(){
-    setWatched((items)=> items.map(movie=>movie.imdbID).includes(finalMovie.imdbID)? [...items]:[...items , finalMovie])
+    setWatched((items)=> items.map(movie=>movie.imdbID)?.includes(finalMovie.imdbID)? [...items]:[...items , finalMovie])
     handleCloseMovieDetails();
   }
   useEffect(()=>{
@@ -202,8 +204,12 @@ function MovieDetails ({movieDetails , setWatched ,handleCloseMovieDetails }){
                 <span>country: <span>{country} 🏠.</span></span>
             </div>
         </div>
+       {checked ? <p className='myRating'>movie rated before <span className='rateNumber'>{myRating} </span>⭐</p> :
+        <>
         <StarRating maxRating={10} size={30} color='yellow' className='starStyles'  onSetMovieRating={setStarRating}/>
         {starRating && <button className='addToWatchedList' onClick={addTowatchedList}>add to watched list +</button>}
+        </>
+      }
         <div className='movieContent'>
           <p>actors: <span> {actors}. </span> </p>
           <p> directors: <span> {director}</span></p>
