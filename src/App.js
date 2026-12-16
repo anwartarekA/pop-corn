@@ -104,7 +104,7 @@ function Main({ movies, isLoading , error,onShowMovieDetails , movieDetails , wa
     </div>
   );
 }
-function MoviesList({ movies , onShowMovieDetails }) {
+function MoviesList({ movies , onShowMovieDetails   }) {
   return (
     <div className='movies'>
       <span className='fold'>-</span>
@@ -133,7 +133,7 @@ function Movie({ movie , onShowMovieDetails}) {
     </li>
   );
 }
-function WatchedMovies({ watched}) {
+function WatchedMovies({ watched }) {
   const ratings = watched?.map(movie=> movie.rating)?.reduce((acc , currect)=>acc + currect , 0);
   const averageRatings = ratings / watched.length
   const runtime = watched?.map(movie=>movie.Runtime.split(' ')[0])?.reduce((acc , currect)=> Number(acc)+Number(currect) , 0);
@@ -151,7 +151,6 @@ function WatchedMovies({ watched}) {
             <span>imdbRating: {imdbRating.toFixed(2)} 🌟</span>
             <span>avgRuntime: {runtime.toFixed(2)} min ⏳</span>
       </div>
-
     </div>
     <ul>
       {watched.map(movie=> <WatchedMovie movie={movie}  key={movie.imdbID}/>)}
@@ -222,6 +221,8 @@ function MovieDetails ({movieDetails , setWatched ,handleCloseMovieDetails,watch
           <p> awards: <span>{awards}</span></p>
         </div>
     </div>
+      <button className='leftArrow' onClick={handleCloseMovieDetails}>&larr;</button>
+
   </div>
 
 }
@@ -239,7 +240,7 @@ function WatchedMovie({movie}){
     </div>
     <div className='second'>
       <p>runtime: {runtime} ⏳</p>
-      <p>rating: {rating}/{maxRating} ⭐</p>
+      <p>rating: {rating } / {maxRating} ⭐</p>
     </div>
     <button className='close'>x</button>
     </div>

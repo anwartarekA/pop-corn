@@ -372,3 +372,26 @@ li .poster {
   background-color: rgb(153, 73, 73);
   cursor: pointer;
 }
+.details{
+  position: relative;
+}
+.leftArrow{
+    position: absolute;
+    left: 860px;
+    top: 90px;
+    cursor: pointer;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    text-align: center;
+    line-height: 12px;
+    font-size: 1rem;
+    color: white;
+    opacity: 0.6;
+    background-color: #3a3f45;
+    transition: all 0.3s;
+    transform: translate(120px, 10px);
+}
+.leftArrow:hover{
+  background-color: #1c2023
+}
