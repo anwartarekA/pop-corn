@@ -11,12 +11,11 @@ function App() {
   const [query , setQuery] = useState('')
   const [movieDetails , setMovieDetails] = useState(null);
   const [watched , setWatched] = useState([]);
-  console.log(watched)
   function handleCloseMovieDetails(){
     setMovieDetails(null)
   }
-  function showMovieDetails(id){
-    setMovieDetails(id)
+  function showMovieDetails(movieId){
+    setMovieDetails( id=>id === movieId ? null : movieId)
   }
   useEffect( () => {
     async function fetchMovies() {
