@@ -140,7 +140,11 @@ function Movie({ movie , onShowMovieDetails}) {
 }
 function WatchedMovies({ watched , handleCloseMovieDetails , setWatched }) {
   const ratings = watched?.map(movie=> movie.rating)?.reduce((acc , currect)=>acc + currect , 0);
-  const averageRatings = ratings / watched.length
+  let averageRatings ;
+  if(ratings === 0 && watched.length === 0 ) averageRatings = 0;
+  else {
+    averageRatings = ratings / watched.length;
+  }
   const runtime = watched?.map(movie=>movie.Runtime.split(' ')[0])?.reduce((acc , currect)=> Number(acc)+Number(currect) , 0);
   const imdbRating = watched?.map(movie=>movie.imdbRating)?.reduce((acc , currect)=> Number(acc)+Number(currect) , 0)
   const [fold , setFold] = useState(false);
