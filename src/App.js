@@ -134,7 +134,11 @@ function Movie({ movie , onShowMovieDetails}) {
   );
 }
 function WatchedMovies({ watched}) {
-  // const finalMovies = movies.map(movie=> movie).filter(movie=> watched.includes(movie.imdbID));
+  const ratings = watched.map(movie=> movie.rating).reduce((acc , currect)=>acc + currect);
+  const averageRatings = ratings / watched.length
+  const runtime = watched.map(movie=>movie.Runtime.split(' ')[0]).reduce((acc , currect)=> Number(acc)+Number(currect));
+  const imdbRating = watched.map(movie=>movie.imdbRating).reduce((acc , currect)=> Number(acc)+Number(currect))
+  console.log(ratings ,averageRatings ,  runtime , imdbRating)
   return <div className='watched'>
     <div className='wathchedMoviesStats'>
       <div>
@@ -142,10 +146,10 @@ function WatchedMovies({ watched}) {
             <button className='collapse'>-</button>
       </div>
       <div className='watchedMoviesContent'>
-            <span> <span className='hash'>#</span> x movies</span>
-            <span>0.0 ⭐</span>
-            <span>0.0 🌟</span>
-            <span>0 min ⏳</span>
+            <span> <span className='hash'>#</span> {watched.length} movies</span>
+            <span>avgRating: {averageRatings.toFixed(2)} ⭐</span>
+            <span>imdbRating: {imdbRating.toFixed(2)} 🌟</span>
+            <span>avgRuntime: {runtime.toFixed(2)} min ⏳</span>
       </div>
 
     </div>
@@ -204,7 +208,7 @@ function MovieDetails ({movieDetails , setWatched ,handleCloseMovieDetails,watch
                 <span>country: <span>{country} 🏠.</span></span>
             </div>
         </div>
-       {checked ? <p className='myRating'>movie rated before <span className='rateNumber'>{myRating} </span>⭐</p> :
+       {checked ? <p className='myRating'>movie rated before <span>{myRating} </span>⭐</p> :
         <>
         <StarRating maxRating={10} size={30} color='yellow' className='starStyles'  onSetMovieRating={setStarRating}/>
         {starRating && <button className='addToWatchedList' onClick={addTowatchedList}>add to watched list +</button>}
