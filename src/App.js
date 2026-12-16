@@ -134,10 +134,10 @@ function Movie({ movie , onShowMovieDetails}) {
   );
 }
 function WatchedMovies({ watched}) {
-  const ratings = watched.map(movie=> movie.rating).reduce((acc , currect)=>acc + currect);
+  const ratings = watched?.map(movie=> movie.rating)?.reduce((acc , currect)=>acc + currect , 0);
   const averageRatings = ratings / watched.length
-  const runtime = watched.map(movie=>movie.Runtime.split(' ')[0]).reduce((acc , currect)=> Number(acc)+Number(currect));
-  const imdbRating = watched.map(movie=>movie.imdbRating).reduce((acc , currect)=> Number(acc)+Number(currect))
+  const runtime = watched?.map(movie=>movie.Runtime.split(' ')[0])?.reduce((acc , currect)=> Number(acc)+Number(currect) , 0);
+  const imdbRating = watched?.map(movie=>movie.imdbRating)?.reduce((acc , currect)=> Number(acc)+Number(currect) , 0)
   console.log(ratings ,averageRatings ,  runtime , imdbRating)
   return <div className='watched'>
     <div className='wathchedMoviesStats'>
@@ -146,7 +146,7 @@ function WatchedMovies({ watched}) {
             <button className='collapse'>-</button>
       </div>
       <div className='watchedMoviesContent'>
-            <span> <span className='hash'>#</span> {watched.length} movies</span>
+            <span>  {watched.length} movies <span className='hash'>#</span></span>
             <span>avgRating: {averageRatings.toFixed(2)} ⭐</span>
             <span>imdbRating: {imdbRating.toFixed(2)} 🌟</span>
             <span>avgRuntime: {runtime.toFixed(2)} min ⏳</span>
@@ -228,17 +228,20 @@ function MovieDetails ({movieDetails , setWatched ,handleCloseMovieDetails,watch
 function WatchedMovie({movie}){
   const {Year:year , Runtime:runtime ,  Poster:poster , Ratings:ratings , Title:title , rating} = movie
   const maxRating = ratings[0].Value.split('/')[1];
-  return <li>
-    <div>
+  return <li className='afterWatched'>
+    <div className='cover'>
       <img src={poster} alt={poster}/>
     </div>
-    <div>
-      <span>title: {title} 🔥</span>
-      <span>year: {year} ®️</span>
+    <div className='statistics'>
+    <div className='first'>
+      <p>title: {title} 🔥</p>
+      <p>year: {year} ®️</p>
     </div>
-    <div>
-      <span>runtime: {runtime} ⏳</span>
-      <span>rating: {rating}/{maxRating} ⭐</span>
+    <div className='second'>
+      <p>runtime: {runtime} ⏳</p>
+      <p>rating: {rating}/{maxRating} ⭐</p>
+    </div>
+    <button className='close'>x</button>
     </div>
   </li>
 }

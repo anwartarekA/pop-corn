@@ -213,12 +213,13 @@ li .poster {
   color: #fff;
 }
 .hash {
-  background-color: #e5e7eb;
-  color: #374151;
+  background-color: rgb(228, 228, 20);
+  color: black;
   padding: 3px 7px;
   border-radius: 5px;
   font-weight: bold;
   margin-right: 7px;
+  opacity: .6;
 }
 .movieDetails{
   background-color: red;
@@ -326,4 +327,48 @@ li .poster {
   padding: 10px;
   border-radius: 5px;
   margin: 50px auto;
+}
+.afterWatched{
+  display: flex;
+  align-items: center;
+  justify-content: space-around
+}
+.afterWatched .cover{
+  width: 70px;
+  height: 70px;
+}
+.afterWatched .cover img{
+  width: 100%;
+  height: 100%;
+}
+.statistics{
+  width: 85%;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  
+}
+.first , .second{
+  width: 30%;
+  color: #fff;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 1rem;
+  text-transform: capitalize;
+}
+.first p , .second p{
+  width: 100%;
+  margin-top: 10px;
+}
+.close{
+  background-color: red;
+  color: white;
+  text-align: center;
+  font-size: 1rem;
+  border: none;
+  transition: all .3s;
+  padding: 5px 10px;
+}
+.close:hover{
+  background-color: rgb(153, 73, 73);
+  cursor: pointer;
 }
