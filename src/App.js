@@ -105,14 +105,18 @@ function Main({ movies, isLoading , error,onShowMovieDetails , movieDetails , wa
   );
 }
 function MoviesList({ movies , onShowMovieDetails   }) {
+  const [fold , setFold] = useState(false)
+  function hanldeFold(){
+    setFold(fold => !fold)
+  }
   return (
     <div className='movies'>
-      <span className='fold'>-</span>
-      <ul>
+      <span className='fold' onClick={hanldeFold}>{fold ? '-':'+'}</span>
+     {fold && <ul>
         {movies.map((movie) => (
           <Movie movie={movie} key={movie.imdbID} onShowMovieDetails={onShowMovieDetails}/>
         ))}
-      </ul>
+      </ul> }
     </div>
   );
 }
@@ -150,7 +154,7 @@ function WatchedMovies({ watched , handleCloseMovieDetails , setWatched }) {
       </div>
       <div className='watchedMoviesContent'>
             <span>  {watched.length} movies <span className='hash'>#</span></span>
-            <span>avgRating: {averageRatings.toFixed(2)? averageRatings.toFixed(2) : 0} ⭐</span>
+            <span>avgRating: {averageRatings.toFixed(2) ? averageRatings.toFixed(2) : 0} ⭐</span>
             <span>imdbRating: {imdbRating.toFixed(2)} 🌟</span>
             <span>avgRuntime: {runtime.toFixed(2)} min ⏳</span>
             <button className='collapse' onClick={handelFold}>{fold ? '-' : '+'}</button>
