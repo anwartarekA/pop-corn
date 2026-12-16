@@ -20,7 +20,8 @@ function App() {
   }
   
   useEffect( () => {
-    const controller = new AbortController()
+    const controller = new AbortController();
+    if(query.length ===0) setMovies([])
     async function fetchMovies() {
       try{
         setIsLoading(true);
