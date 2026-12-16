@@ -100,7 +100,7 @@ function Main({ movies, isLoading , error,onShowMovieDetails , movieDetails , wa
       {error && <ErrorMessage err={error} /> }
       {!error && isLoading &&  <Loader/>}
       {!error && !isLoading && <MoviesList movies={movies} onShowMovieDetails={onShowMovieDetails}/>}
-     { movieDetails ? <MovieDetails movieDetails={movieDetails} setWatched={setWatched} watched={watched} handleCloseMovieDetails={handleCloseMovieDetails} handleYourRating={handleYourRating}/> : <WatchedMovies movies={movies} watched={watched} />}
+     { movieDetails ? <MovieDetails movieDetails={movieDetails} setWatched={setWatched} watched={watched} handleCloseMovieDetails={handleCloseMovieDetails} handleYourRating={handleYourRating}/> : <WatchedMovies movies={movies} watched={watched} setWatched={setWatched}/>}
     </div>
   );
 }
@@ -133,16 +133,16 @@ function Movie({ movie , onShowMovieDetails}) {
     </li>
   );
 }
-function WatchedMovies({ watched , handleCloseMovieDetails }) {
+function WatchedMovies({ watched , handleCloseMovieDetails , setWatched }) {
   const ratings = watched?.map(movie=> movie.rating)?.reduce((acc , currect)=>acc + currect , 0);
   const averageRatings = ratings / watched.length
   const runtime = watched?.map(movie=>movie.Runtime.split(' ')[0])?.reduce((acc , currect)=> Number(acc)+Number(currect) , 0);
   const imdbRating = watched?.map(movie=>movie.imdbRating)?.reduce((acc , currect)=> Number(acc)+Number(currect) , 0)
   const [fold , setFold] = useState(false);
+
    function handelFold(){
     setFold(fold=> !fold);
   }
-  console.log(ratings ,averageRatings ,  runtime , imdbRating)
   return <div className='watched'>
     <div className='wathchedMoviesStats'>
       <div>
@@ -150,17 +150,15 @@ function WatchedMovies({ watched , handleCloseMovieDetails }) {
       </div>
       <div className='watchedMoviesContent'>
             <span>  {watched.length} movies <span className='hash'>#</span></span>
-            <span>avgRating: {averageRatings.toFixed(2)} ⭐</span>
+            <span>avgRating: {averageRatings.toFixed(2)? averageRatings.toFixed(2) : 0} ⭐</span>
             <span>imdbRating: {imdbRating.toFixed(2)} 🌟</span>
             <span>avgRuntime: {runtime.toFixed(2)} min ⏳</span>
             <button className='collapse' onClick={handelFold}>{fold ? '-' : '+'}</button>
-
       </div>
     </div>
     {fold &&     <ul>
-      {watched.map(movie=> <WatchedMovie movie={movie}  key={movie.imdbID} handleCloseMovieDetails={handleCloseMovieDetails}/>)}
+      {watched.map(movie=> <WatchedMovie movie={movie}  key={movie.imdbID} handleCloseMovieDetails={handleCloseMovieDetails} watched={watched}  setWatched={setWatched}/>)}
     </ul>}
-
   </div>;
 }
 function ErrorMessage({err})
@@ -234,9 +232,12 @@ function MovieDetails ({movieDetails , setWatched ,handleCloseMovieDetails,watch
   </div>
 
 }
-function WatchedMovie({movie  }){
+function WatchedMovie({movie ,setWatched }){
   const {Year:year , Runtime:runtime ,  Poster:poster , Ratings:ratings , Title:title , rating} = movie
   const maxRating = ratings[0].Value.split('/')[1];
+  function handleRemove (id){
+    setWatched(movies=> movies.filter(item=> item.imdbID !==movie.imdbID))
+  }
   return <li className='afterWatched'>
     <div className='cover'>
       <img src={poster} alt={poster}/>
@@ -250,7 +251,7 @@ function WatchedMovie({movie  }){
       <p>runtime: {runtime} ⏳</p>
       <p>rating: {rating } / {maxRating} ⭐</p>
     </div>
-    <button className='close'>x</button>
+    <button className='close' onClick={()=>handleRemove(movie.imdbID)}>x</button>
     </div>
   </li>
 }
