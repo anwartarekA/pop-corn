@@ -20,6 +20,7 @@ function App() {
   }
   
   useEffect( () => {
+    const controller = new AbortController()
     async function fetchMovies() {
       try{
         setIsLoading(true);
@@ -27,6 +28,7 @@ function App() {
         if(!query.length) return ;
         const res = await fetch(
           `http://www.omdbapi.com/?apikey=${apiKey}&s=${query}`,
+          {signal:controller.signal}
         );
         const result = await res.json();
         if(result.Response === 'False')
@@ -41,6 +43,10 @@ function App() {
       {
         setError('disconnected network, check the internet or something went wrong🔥');
       }
+      if(err.name === 'AbortError')
+      {
+        return;
+      }
       else 
         setError(err.message);
       setMovies([])
@@ -50,6 +56,9 @@ function App() {
     }
   }
   fetchMovies();
+  return function(){
+    controller.abort()
+  }
   }, [query]);
 
   return (
@@ -106,7 +115,8 @@ function Main({ movies, isLoading , error,onShowMovieDetails , movieDetails , wa
   );
 }
 function MoviesList({ movies , onShowMovieDetails   }) {
-  const [fold , setFold] = useState(false)
+  const [fold , setFold] = useState(false);
+
   function hanldeFold(){
     setFold(fold => !fold)
   }
