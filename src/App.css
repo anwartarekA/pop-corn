@@ -294,7 +294,8 @@ li .poster {
 }
 .starStyles{
   width: fit-content;
-  transform: translate(425px, 25px);
+  margin: 30px auto;
+  /* transform: translate(425px, 25px); */
 }
 .addToWatchedList {
   display: block;
@@ -305,7 +306,7 @@ li .poster {
   text-align: center;
   cursor: pointer;
   transition: all 0.3s;
-  margin: 50px auto;
+  margin: 30px auto;
   border: none;
   outline: none;
   text-transform: capitalize;
