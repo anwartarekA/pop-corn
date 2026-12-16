@@ -11,12 +11,14 @@ function App() {
   const [query , setQuery] = useState('')
   const [movieDetails , setMovieDetails] = useState(null);
   const [watched , setWatched] = useState([]);
+  
   function handleCloseMovieDetails(){
     setMovieDetails(null)
   }
   function showMovieDetails(movieId){
     setMovieDetails( id=>id === movieId ? null : movieId)
   }
+  
   useEffect( () => {
     async function fetchMovies() {
       try{
@@ -142,7 +144,6 @@ function WatchedMovies({ watched , handleCloseMovieDetails , setWatched }) {
   const runtime = watched?.map(movie=>movie.Runtime.split(' ')[0])?.reduce((acc , currect)=> Number(acc)+Number(currect) , 0);
   const imdbRating = watched?.map(movie=>movie.imdbRating)?.reduce((acc , currect)=> Number(acc)+Number(currect) , 0)
   const [fold , setFold] = useState(false);
-
    function handelFold(){
     setFold(fold=> !fold);
   }
@@ -187,7 +188,24 @@ function MovieDetails ({movieDetails , setWatched ,handleCloseMovieDetails,watch
     setWatched((items)=> items.map(movie=>movie.imdbID)?.includes(finalMovie.imdbID)? [...items]:[...items , finalMovie])
     handleCloseMovieDetails();
   }
- 
+ useEffect(function(){
+    function handleEscape(e){
+      if(e.code === 'Escape')
+      {
+        handleCloseMovieDetails();
+      }
+    }
+    document.addEventListener('keydown' , handleEscape)   
+    return function(){
+      document.removeEventListener('keydown',handleEscape)
+    }
+  },[handleCloseMovieDetails]);
+  useEffect(function(){
+    document.title = title ? 'movie | ' + title : 'usepopcorn';
+    return function(){
+      document.title = 'usepopcorn';
+    }
+  },[title])
   useEffect(()=>{
     async function getMovie(){
       setIsLoading(true);
