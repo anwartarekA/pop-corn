@@ -172,7 +172,7 @@ function MovieDetails ({movieDetails , setWatched ,handleCloseMovieDetails }){
   const [starRating , setStarRating] = useState(null);
   const finalMovie = {...movie , rating :starRating}
   function addTowatchedList(){
-    setWatched((items)=>[...items , finalMovie])
+    setWatched((items)=> items.map(movie=>movie.imdbID).includes(finalMovie.imdbID)? [...items]:[...items , finalMovie])
     handleCloseMovieDetails();
   }
   useEffect(()=>{
